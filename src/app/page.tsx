@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button";
@@ -10,7 +10,10 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { materials, pad, quoteHref } from "@/lib/company";
 import { stagger } from "@/lib/style";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata = pageMetadata(
+  "/", "Bakersfield Dirt | Dirt Delivery, Haul-Away & Aggregates",
+  "Fill dirt, bulk aggregates and jobsite trucking for Bakersfield and Kern County. Arrange material delivery or haul excess dirt away.",
+);
 
 const paths = [
   { href: "/services#dirt-delivery", label: "Import", title: "I need dirt delivered" },

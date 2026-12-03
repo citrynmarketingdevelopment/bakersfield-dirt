@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
@@ -6,11 +6,10 @@ import { QuotePanel } from "@/components/QuotePanel";
 import { SectionHeading } from "@/components/SectionHeading";
 import { jobSteps, pad } from "@/lib/company";
 
-export const metadata: Metadata = {
-  title: "About the Company",
-  description: "See how Bakersfield Dirt coordinates fill dirt, bulk materials and trucking for jobs across Kern County.",
-  alternates: { canonical: "/about" },
-};
+export const metadata = pageMetadata(
+  "/about", "About the Company",
+  "See how Bakersfield Dirt coordinates fill dirt, bulk materials and trucking for jobs across Kern County.",
+);
 
 const strengths = [
   { title: "Material sources", body: "A network of material sites around Kern County for fill and bulk aggregates." },

@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { company, materials, pad, services } from "@/lib/company";
 import { stagger } from "@/lib/style";
 import { getQuoteMailConfig } from "@/lib/quote-mail";
 import { QuoteForm } from "./quote-form";
 
-export const metadata: Metadata = {
-  title: "Contact & Request a Quote",
-  description: "Request a dirt delivery, haul-away, bulk material or trucking quote for your Bakersfield or Kern County job.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMetadata(
+  "/contact", "Contact & Request a Quote",
+  "Request a dirt delivery, haul-away, bulk material or trucking quote for your Bakersfield or Kern County job.",
+);
 
 type Query = Promise<Record<string, string | string[] | undefined>>;
 

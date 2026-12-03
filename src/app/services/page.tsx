@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { Button } from "@/components/Button";
 import { MaterialCard } from "@/components/MaterialCard";
@@ -9,11 +9,10 @@ import { SiteSchematic } from "@/components/SiteSchematic";
 import { TruckSchematic } from "@/components/TruckSchematic";
 import { materials, pad, quoteHref, trucks } from "@/lib/company";
 
-export const metadata: Metadata = {
-  title: "Dirt, Aggregates & Trucking Services",
-  description: "Explore fill dirt, base rock, gravel, sand, asphalt and landscaping materials, plus dirt delivery, export and trucking in Kern County.",
-  alternates: { canonical: "/services" },
-};
+export const metadata = pageMetadata(
+  "/services", "Dirt, Aggregates & Trucking Services",
+  "Explore fill dirt, base rock, gravel, sand, asphalt and landscaping materials, plus dirt delivery, export and trucking in Kern County.",
+);
 
 const dirtServices = [
   {

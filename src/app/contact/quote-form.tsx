@@ -11,7 +11,7 @@ type Props = { initialService: string; initialMaterial: string; direct: boolean 
 export function QuoteForm({ initialService, initialMaterial, direct }: Props) {
   const [service, setService] = useState(initialService);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<"idle" | "busy" | "sent" | "draft" | "failed">("idle");
+  const [status, setStatus] = useState<"idle" | "busy" | "sent" | "draft" | "failed" | "limited">("idle");
   const [draft, setDraft] = useState("");
   const requestId = useRef("");
   const busy = useRef(false);
@@ -40,7 +40,7 @@ export function QuoteForm({ initialService, initialMaterial, direct }: Props) {
     setStatus("busy");
     try {
       requestId.current ||= crypto.randomUUID();
-      setStatus(await sendQuote(data, requestId.current) ? "sent" : "failed");
+      setStatus(await sendQuote(data, requestId.current));
     } catch {
       setStatus("failed");
     } finally {
@@ -89,7 +89,8 @@ export function QuoteForm({ initialService, initialMaterial, direct }: Props) {
       </fieldset>
       <div aria-live="polite">
         {status === "draft" && <p>Your quote draft is ready. Send it from your email app. <a href={draft}>Open draft again</a></p>}
-        {status === "failed" && <p>We couldn’t send your request. Try again or <a href={draft}>send the details by email</a>.</p>}
+        {status === "failed" && <p>We couldn’t confirm your request was sent. Try again or <a href={draft}>send the details by email</a>.</p>}
+        {status === "limited" && <p>Please wait 15 minutes before trying again, or <a href={draft}>send the details by email</a>.</p>}
       </div>
     </form>
   );

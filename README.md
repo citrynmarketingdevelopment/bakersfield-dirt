@@ -15,9 +15,9 @@ Open [localhost:3000](http://localhost:3000). Run `pnpm lint`, `pnpm typecheck` 
 
 ## Quote inquiries
 
-Contact works with a phone number and email address out of the box. The form prepares a draft in the visitor’s email app so they can review and send their job details. Links from Services preselect the service or material.
+The contact form sends one quote notification through SMTP.com. The footer address in `src/lib/company.ts` is both the sender and the recipient. When a visitor provides an email address, it becomes the Reply-To address. A phone number appears in the quote details. Visitors see confirmation on the page after SMTP.com accepts the message.
 
-To enable direct submission, set both `RESEND_API_KEY` and `QUOTE_FROM_EMAIL` in the server environment. The sender must belong to a verified Resend domain. Restart or redeploy with these values. The server sends plain text to the fixed company address in `src/lib/company.ts`. If delivery fails the visitor can retry or send the same details by email.
+Set `SMTP_API` and `SMTP_CHANNEL` in `.env.local` or the deployment’s server environment, then restart or redeploy. Verify the sender domain’s DKIM in SMTP.com for inbox delivery. Without credentials, the form opens a prefilled email draft. The same draft is available if SMTP.com fails to confirm acceptance.
 
 ## Content and assets
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { company, materials, pad, services } from "@/lib/company";
 import { stagger } from "@/lib/style";
+import { getQuoteMailConfig } from "@/lib/quote-mail";
 import { QuoteForm } from "./quote-form";
 
 export const metadata: Metadata = {
@@ -44,7 +45,7 @@ export default async function Contact({ searchParams }: { searchParams: Query })
       <div id="quote" className="quote-box rise" style={stagger(2)}>
         <div className="quote-box__head"><p className="label">Quote request</p><h2>Request a quote</h2></div>
         <QuoteForm key={`${service}-${material}`} initialService={service} initialMaterial={material}
-          direct={Boolean(process.env.RESEND_API_KEY && process.env.QUOTE_FROM_EMAIL)} />
+          direct={Boolean(getQuoteMailConfig())} />
       </div>
     </div></section>
   );

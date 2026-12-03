@@ -8,14 +8,14 @@ import { jobSteps, pad } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "About the Company",
-  description: "Learn how Bakersfield Dirt’s local construction background connects material sources, receiving sites and haulers in Kern County.",
+  description: "See how Bakersfield Dirt coordinates fill dirt, bulk materials and trucking for jobs across Kern County.",
   alternates: { canonical: "/about" },
 };
 
 const strengths = [
   { title: "Material sources", body: "A network of material sites around Kern County for fill and bulk aggregates." },
   { title: "Local haulers", body: "Subhaulers running transfers, Super-10s, bottom dumps and end dumps." },
-  { title: "Construction roots", body: "The Bowman family’s background in local construction, working with developers, contractors and builders." },
+  { title: "Receiving sites", body: "We check which sites can take the type and quantity of dirt coming off your job." },
 ];
 
 export default function About() {
@@ -29,7 +29,7 @@ export default function About() {
         <div><p className="kicker">The company</p><h2 id="story-title">A local connection from cut to fill.</h2></div>
         <div className="story__copy">
           <p className="lead">Sometimes a cut on one job is the fill another job needs.</p>
-          <p>Bakersfield Dirt grew out of the Bowman family’s experience in local construction. We work with contractors, developers and builders who need fill, bulk materials or a place for excess dirt to go.</p>
+          <p>We help Kern County contractors, developers and builders find fill for a new pad, order bulk materials or haul excess dirt off a jobsite.</p>
           <p>We look at the material, distance and timing before coordinating a source, a receiving site and a hauler.</p>
           <Link className="text-link" href="/services">Explore our services <span aria-hidden="true">↗</span></Link>
         </div>

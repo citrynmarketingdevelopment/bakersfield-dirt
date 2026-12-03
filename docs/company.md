@@ -6,14 +6,14 @@ Customers can also buy base rock, rock, gravel, sand, asphalt and landscaping ma
 
 ## What the business brings to a job
 
-The existing site identifies developers, contractors and builders as customers, with work ranging from residential grading to infrastructure projects. It describes a network of material sites and local subhaulers, names transfer trucks, Super-10s, bottom dumps and end dumps, and connects the business to the Bowman family's construction background. These are useful details for About. A short account of how the team finds a source, a receiving site and a suitable truck will tell a customer more than a list of company values. [Current company website](https://bakersfielddirt.com/)
+The existing site identifies developers, contractors and builders as customers, with work ranging from residential grading to infrastructure projects. It describes a network of material sites and local subhaulers and names transfer trucks, Super-10s, bottom dumps and end dumps. These are useful details for About. A short account of how the team finds a source, a receiving site and a suitable truck will tell a customer more than a list of company values. [Current company website](https://bakersfielddirt.com/)
 
 ## The four pages
 
 | Page | What a visitor should find |
 | --- | --- |
 | **Home** · `/` | State what the company sells and where it works. Put “I need dirt delivered” and “I have dirt to haul away” near the top. Give material buyers a direct link to the materials list. Close with the phone number and **Request a quote**. |
-| **About** · `/about` | Introduce the Bowman connection and explain how the team works with local sources, receiving sites and haulers. Pair that account with a real project or team photo when available. |
+| **About** · `/about` | Explain how the team works with local sources, receiving sites and haulers. Pair that account with a real project or team photo when available. |
 | **Services** · `/services` | Give dirt import and export their own entry points, then list the materials for sale and explain the trucking options. Use the sections below as link destinations from Home and Contact. |
 | **Contact** · `/contact` | Offer a direct call and a short quote inquiry. Show the published phone **(661) 384-7565** and email **austin@bakersfielddirt.com**. [Current contact details](https://bakersfielddirt.com/) |
 

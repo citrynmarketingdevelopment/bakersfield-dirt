@@ -58,7 +58,7 @@ export default function Home() {
 
       <section className="section cut-fill" aria-labelledby="cut-fill-title"><div className="container">
         <SectionHeading id="cut-fill-title" label="About Bakersfield Dirt" title={<>From cut<br />to fill.</>}>
-          <p>One site is cutting down. Another needs to build up. Our roots in the Bowman family’s local construction work help us connect material sources, receiving sites and haulers across Kern County.</p>
+          <p>One site is cutting down. Another needs to build up. When the dirt from one job meets the needs of the other, we coordinate the haul between them.</p>
           <Link href="/about" className="text-link">About the company <span aria-hidden="true">↗</span></Link>
         </SectionHeading>
         <CutFillDiagram />

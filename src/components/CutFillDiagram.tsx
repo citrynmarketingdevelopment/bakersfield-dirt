@@ -43,7 +43,7 @@ export function CutFillDiagram() {
         <circle cx="350" cy="82" r="5" fill="#09090a" stroke="#c81d2b" strokeWidth="2.5" />
 
         <g className="cut-fill__text">
-          <text x="600" y="24" textAnchor="middle">TRUCKED BETWEEN JOBS</text>
+          <text x="600" y="24" textAnchor="middle">TRUCKED BETWEEN JOBSITES</text>
           <text x="350" y="275" textAnchor="middle" className="cut-fill__site">SITE A · CUT</text>
           <text x="850" y="330" textAnchor="middle" className="cut-fill__site">SITE B · FILL</text>
           <text x="476" y="150">EXISTING GRADE</text>

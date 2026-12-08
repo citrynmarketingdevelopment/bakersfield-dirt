@@ -10,11 +10,13 @@ type Props = { initialService: string; initialMaterial: string; direct: boolean 
 
 export function QuoteForm({ initialService, initialMaterial, direct }: Props) {
   const [service, setService] = useState(initialService);
+  const [material, setMaterial] = useState(initialMaterial);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "busy" | "sent" | "draft" | "failed" | "limited">("idle");
   const [draft, setDraft] = useState("");
   const requestId = useRef("");
   const busy = useRef(false);
+  const options = materials.find((item) => item.id === material)?.options;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -62,12 +64,20 @@ export function QuoteForm({ initialService, initialMaterial, direct }: Props) {
       <fieldset className="quote-form__fields" disabled={status === "busy"}>
         <fieldset className="quote-form__group"><legend><span aria-hidden="true">01</span> The job</legend>
         <label>What do you need? *<select name="service" required value={service} {...validity("service")}
-          onChange={event => setService(event.target.value)}><option value="">Select a service</option>
+          onChange={event => { setService(event.target.value); setMaterial(initialMaterial); }}><option value="">Select a service</option>
           {Object.entries(services).map(([key, value]) => <option key={key} value={key}>{value}</option>)}
         </select>{error("service")}</label>
-        {service === "materials" && <label>Material<select name="material" defaultValue={initialMaterial}>
-          <option value="">Unsure / other</option>{materials.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
-        </select></label>}
+        {service === "materials" && (
+          <>
+            <label>Material<select name="material" value={material} onChange={event => setMaterial(event.target.value)}>
+              <option value="">Unsure / other</option>{materials.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+            </select></label>
+            {options && <label key={material}>Size or type<select name="materialOption" defaultValue="">
+              <option value="">Unsure / other</option>
+              {options.map(option => <option key={option} value={option}>{option}</option>)}
+            </select></label>}
+          </>
+        )}
         <label>Job location *<input name="location" required maxLength={200} {...validity("location")} placeholder="City or jobsite address" />{error("location")}</label>
         <div className="quote-form__pair">
           <label>Estimated quantity<input name="quantity" maxLength={80} placeholder="Yards, tons or unsure" /></label>

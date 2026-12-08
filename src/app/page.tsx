@@ -49,7 +49,7 @@ export default function Home() {
 
       <section className="section" aria-labelledby="home-materials"><div className="container">
         <SectionHeading id="home-materials" label={`Material supply / ${String(materials.length).padStart(2, "0")} families`} title={<>Materials<br />for the job.</>}>
-          <p>Fill, base, rock, sand, asphalt and landscaping material, delivered to your site across Kern County.</p>
+          <p>Fill, base, rock, rip rap, sand, asphalt and landscaping material, delivered to your site across Kern County.</p>
           <Link href="/services#materials" className="text-link">View the full catalog <span aria-hidden="true">↗</span></Link>
         </SectionHeading>
         <ul className="specimen-reel">

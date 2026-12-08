@@ -26,16 +26,50 @@ type ServiceEntry = { id: keyof typeof services; label: string; title: string; s
 export const serviceIndex: ServiceEntry[] = [
   { id: "dirt-delivery", label: "Import", title: "Dirt delivery", summary: "Bring clean, compactable fill onto your site.", image: "/images/loader-truck.webp" },
   { id: "dirt-haul-away", label: "Export", title: "Dirt haul-away", summary: "Move surplus dirt to a receiving site or a job that needs fill.", image: "/images/earthworks.webp" },
-  { id: "materials", label: "Supply", title: "Materials for sale", summary: "Fill dirt, base rock, rock & gravel, sand, asphalt and landscaping.", image: "/images/aggregate-yard.webp" },
+  { id: "materials", label: "Supply", title: "Materials for sale", summary: "Fill dirt, base rock, rock & gravel, rip rap, sand, asphalt and landscaping.", image: "/images/aggregate-yard.webp" },
   { id: "trucking", label: "Haul only", title: "Trucking & hauling", summary: "Bulk loads for material you’ve already sourced.", image: "/images/haul-road.webp" },
 ];
 
-export const materials = [
+type Material = {
+  id: string;
+  name: string;
+  uses: string[];
+  detail: string;
+  image?: string;
+  options?: string[];
+};
+
+export const materials: Material[] = [
   { id: "fill-dirt", name: "Fill dirt", uses: ["Raising grades", "Low spots", "Building up pads"], detail: "For raising grades and building up low spots. Share the fill requirements on your plans and roughly how many yards you need." },
-  { id: "base-rock", name: "Base rock", uses: ["Roads", "Driveways", "Pads"], detail: "For the compacted layer under roads, driveways and pads. Include the base specification if your plans call for one." },
-  { id: "rock-gravel", name: "Rock & gravel", uses: ["Access roads", "Drainage", "Surface cover"], detail: "For access roads, drainage and surface cover. Tell us the stone size, intended use and quantity." },
-  { id: "sand", name: "Sand", uses: ["Bedding", "Leveling", "Landscape work"], detail: "For bedding, leveling and landscape work. Let us know the application and any required gradation." },
-  { id: "asphalt", name: "Asphalt", uses: ["Paving projects", "Form or mix to spec"], detail: "For paving projects. Share the form or mix your job calls for so we can check sourcing and haul options." },
+  {
+    id: "base-rock", name: "Base rock", uses: ["Roads", "Driveways", "Pads"],
+    detail: "For the compacted layer under roads, driveways and pads. Include the base specification if your plans call for one.",
+    options: ["Recycled Class II Base", "Native Class II Base"],
+  },
+  {
+    id: "rock-gravel", name: "Rock & gravel", uses: ["Access roads", "Drainage", "Surface cover"],
+    detail: "For access roads, drainage and surface cover. Tell us the stone size, intended use and quantity.",
+    options: [
+      "1/4 inch minus", "3/8 inch rock", "1/2 inch rock", "3/4 inch rock", "1 inch rock",
+      "1 1/2 inch", "2 inch", "3 inch", "Pea gravel",
+    ],
+  },
+  {
+    id: "rip-rap", name: "Rip Rap", uses: ["Erosion control", "Slope protection", "Drainage channels"],
+    image: "/images/aggregate-yard.webp",
+    detail: "Tell us the rip rap class your plans call for and roughly how much you need.",
+    options: ["R3 2″–6″", "R4 3″–9″", "R5 4″–12″", "R6 6″–18″", "R7 12″–24″", "R8 18″–36″"],
+  },
+  {
+    id: "sand", name: "Sand", uses: ["Bedding", "Leveling", "Landscape work"],
+    detail: "For bedding, leveling and landscape work. Let us know the application and any required gradation.",
+    options: ["Concrete sand", "Washed sand", "Fill sand", "PG&E sand (utility sand / pipe bedding sand)"],
+  },
+  {
+    id: "asphalt", name: "Asphalt", uses: ["Paving projects", "Form or mix to spec"],
+    detail: "For paving projects. Share the form or mix your job calls for so we can check sourcing and haul options.",
+    options: ["3/4″ HMA", "1/2″ HMA", "3/8″ HMA", "Cold mix"],
+  },
   { id: "landscaping", name: "Landscaping materials", uses: ["Beds", "Paths", "Outdoor spaces"], detail: "For finishing beds, paths and outdoor spaces. Describe the color, size and finish you’re looking for." },
 ];
 

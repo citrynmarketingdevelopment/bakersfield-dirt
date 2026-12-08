@@ -7,7 +7,10 @@ export function readQuote(form: FormData) {
   };
   const serviceKey = read("service", 32);
   const service = Object.hasOwn(services, serviceKey) ? services[serviceKey as keyof typeof services] : "";
-  const material = materials.find(item => item.id === read("material", 40))?.name || "";
+  const materialId = read("material", 40);
+  const material = materials.find(item => item.id === materialId);
+  const materialOption = read("materialOption", 100);
+  const selectedOption = serviceKey === "materials" && material?.options?.includes(materialOption) ? materialOption : "";
   const name = read("name", 100);
   const reply = read("reply", 160);
   const isEmail = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(reply);
@@ -20,7 +23,7 @@ export function readQuote(form: FormData) {
   }
   if (!location) errors.location = "Enter the job location.";
   const lines = [
-    ["Service", service], ["Material", material], ["Job location", location],
+    ["Service", service], ["Material", material?.name || ""], ["Size or type", selectedOption], ["Job location", location],
     ["Quantity", read("quantity", 80)], ["Timing", read("timing", 100)],
     ["Job details", read("details", 800)], ["Name", name], ["Reply to", reply],
   ].filter(([, value]) => value);

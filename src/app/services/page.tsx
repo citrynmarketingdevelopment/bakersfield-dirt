@@ -11,7 +11,7 @@ import { materials, pad, quoteHref, trucks } from "@/lib/company";
 
 export const metadata = pageMetadata(
   "/services", "Dirt, Aggregates & Trucking Services",
-  "Explore fill dirt, base rock, gravel, sand, asphalt and landscaping materials, plus dirt delivery, export and trucking in Kern County.",
+  "Explore fill dirt, base rock, gravel, rip rap, sand, asphalt and landscaping materials, plus dirt delivery, export and trucking in Kern County.",
 );
 
 const dirtServices = [

@@ -153,7 +153,8 @@
   background: #0b0a0a;
   transition: border-color 260ms ease;
 }
-.specimen__face { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 5 / 4; }
+.specimen__face { position: relative; isolation: isolate; display: block; overflow: hidden; aspect-ratio: 5 / 4; }
+.specimen__face:focus-visible { outline-offset: -4px; }
 .specimen--preview { height: 100%; }
 .specimen__img { z-index: -2; object-fit: cover; filter: contrast(1.06) brightness(0.92); transition: transform 1.1s var(--ease-out); }
 .specimen__grade {
@@ -200,8 +201,12 @@
 .specimen:hover .specimen__arrow { background: var(--red); border-color: var(--red); transform: rotate(45deg); }
 .specimen__body { display: grid; justify-items: start; gap: 0.35rem; padding: 1.35rem 1.25rem 1.1rem; border-top: 1px solid #2d2725; }
 .specimen__body p { color: var(--stone); font-size: 0.9rem; line-height: 1.7; }
+.specimen__options { margin-bottom: 0.6rem; }
+.specimen__options h4 { margin: 0 0 0.45rem; }
+.specimen__options ul { display: grid; gap: 0.2rem; padding-inline-start: 1.1rem; list-style: disc; font-size: 0.9rem; }
+.specimen__options li::marker { color: var(--champagne); }
 
-/* Six equal columns that open up on hover; a 3 × 2 grid until there is room for "Landscaping". */
+/* Desktop cards expand on hover. Smaller screens use a grid. */
 .specimen-reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
 .specimen-reel > li { min-width: 0; height: clamp(20rem, 34vw, 26rem); }
 @media (min-width: 80rem) {

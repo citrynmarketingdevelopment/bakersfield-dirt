@@ -8,7 +8,7 @@ import { jobSteps, pad } from "@/lib/company";
 
 export const metadata = pageMetadata(
   "/about", "About the Company",
-  "See how Bakersfield Dirt coordinates fill dirt, bulk materials and trucking for jobs across Kern County.",
+  "Meet Austin Bowman, founder and CEO of Bakersfield Dirt, and learn about our material supply, hauling and trucking services.",
 );
 
 const strengths = [
@@ -25,11 +25,14 @@ export default function About() {
         intro="Our work starts with the ground here in Bakersfield and the people who know how to move it." />
 
       <section className="section" aria-labelledby="story-title"><div className="container story">
-        <div><p className="kicker">The company</p><h2 id="story-title">A local connection from cut to fill.</h2></div>
+        <div><h2 id="story-title">About Bakersfield Dirt</h2></div>
         <div className="story__copy">
-          <p className="lead">Sometimes a cut on one job is the fill another job needs.</p>
-          <p>We help Kern County contractors, developers and builders find fill for a new pad, order bulk materials or haul excess dirt off a jobsite.</p>
-          <p>We look at the material, distance and timing before coordinating a source, a receiving site and a hauler.</p>
+          <p className="lead">Austin Bowman, Founder and CEO of Bakersfield Dirt, has been part of the construction, trucking, and material supply industry since 2015.</p>
+          <p>Growing up around the construction industry, Austin developed an understanding of what it takes to keep projects moving. From trucking and material logistics to site preparation and large-scale earthwork operations, his experience has shaped a hands-on approach to serving contractors, developers, and construction companies throughout the region.</p>
+          <p>Bakersfield Dirt was established with a clear vision: to provide dependable trucking, quality construction materials, and reliable service through one streamlined operation.</p>
+          <p>Today, Bakersfield Dirt specializes in dirt, sand, rock, gravel, and aggregate supply, along with import and export hauling, trucking logistics, and material transportation. Our focus is on making projects more efficient by bringing together the equipment, resources, and relationships needed to get the job done.</p>
+          <p>We understand that time, reliability, and communication matter on every job site. That’s why we take pride in building strong relationships, providing dependable service, and delivering solutions that keep projects moving forward.</p>
+          <p>At Bakersfield Dirt, we’re not just moving material. We’re helping build the foundation for what’s next.</p>
           <Link className="text-link" href="/services">Explore our services <span aria-hidden="true">↗</span></Link>
         </div>
       </div></section>

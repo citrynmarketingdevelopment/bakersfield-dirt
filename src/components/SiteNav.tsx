@@ -89,7 +89,8 @@ export function SiteNav() {
                 <ul className="mega__services">
                   {serviceIndex.map((service, serviceNumber) => <li key={service.id}>
                     <Link className="mega__card" href={`/services#${service.id}`} onClick={closeAll}>
-                      <span className="mega__thumb"><Image src={service.image} alt="" fill sizes="18rem" /></span>
+                      <span className="mega__thumb"><Image src={service.image} alt="" fill
+                        sizes="(max-width: 47.99rem) 4.5rem, (max-width: 64rem) 30vw, 16vw" /></span>
                       <span className="mega__meta">{pad(serviceNumber)} / {service.label}</span>
                       <span className="mega__title">{service.title}</span>
                       <span className="mega__summary">{service.summary}</span>

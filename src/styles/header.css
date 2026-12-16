@@ -126,7 +126,7 @@
 .mega[hidden] { display: none; }
 @keyframes mega-in { from { opacity: 0; transform: translateY(-0.6rem); } }
 .mega__inner { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: clamp(1.5rem, 3vw, 3rem); padding-block: 1.5rem 1.75rem; }
-.mega__services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+.mega__services { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.6rem; }
 .mega__card {
   display: grid;
   gap: 0.35rem;
@@ -142,7 +142,7 @@
 .mega__thumb img { object-fit: cover; filter: saturate(0.55) brightness(0.82); transition: transform 700ms var(--ease-out), filter 300ms ease; }
 .mega__card:hover .mega__thumb img { transform: scale(1.06); filter: saturate(0.95) brightness(1); }
 .mega__meta { color: var(--champagne); font: 400 0.62rem/1.4 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
-.mega__title { color: var(--bone); font: 800 1.6rem/0.95 var(--display); text-transform: uppercase; }
+.mega__title { color: var(--bone); font: 800 clamp(1.35rem, 2vw, 1.6rem)/0.95 var(--display); text-transform: uppercase; }
 .mega__summary { color: var(--stone); font-size: 0.8rem; line-height: 1.55; }
 .mega__aside { display: grid; align-content: start; gap: 0.35rem; padding: 0.6rem 0 0 clamp(1.25rem, 2vw, 2rem); border-left: 1px solid var(--line); }
 .mega__aside ul { margin-block: 0.35rem 0.5rem; border-top: 1px solid var(--line); }
@@ -160,6 +160,7 @@
 .mega__aside li a:hover span { opacity: 1; }
 
 @media (min-width: 48rem) {
+  .mega { max-height: calc(100dvh - var(--header-height)); overflow-y: auto; }
   /* Dim the page while the mega menu is open. */
   .site-header:has(.mega:not([hidden]))::after {
     content: "";
@@ -174,7 +175,7 @@
 @keyframes mega-fade { from { opacity: 0; } }
 @media (min-width: 48rem) and (max-width: 64rem) {
   .mega__inner { grid-template-columns: 1fr; }
-  .mega__services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mega__services { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mega__aside { display: none; }
 }
 

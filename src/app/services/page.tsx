@@ -7,11 +7,11 @@ import { QuotePanel } from "@/components/QuotePanel";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SiteSchematic } from "@/components/SiteSchematic";
 import { TruckSchematic } from "@/components/TruckSchematic";
-import { materials, pad, quoteHref, trucks } from "@/lib/company";
+import { demolitionService, materials, pad, quoteHref, trucks } from "@/lib/company";
 
 export const metadata = pageMetadata(
   "/services", "Dirt, Aggregates & Trucking Services",
-  "Explore fill dirt, base rock, gravel, rip rap, sand, asphalt and landscaping materials, plus dirt delivery, export and trucking in Kern County.",
+  "Explore aggregate supply, dirt delivery, trucking, demolition and scrap haul-off services in Kern County.",
 );
 
 const dirtServices = [
@@ -109,6 +109,17 @@ export default function Services() {
               </li>)}
             </ul>
           </div>
+        </section>
+        <section id={demolitionService.id} className="feature" aria-labelledby="demolition-title">
+          <div className="feature__photo">
+            <Image src={demolitionService.image} alt="Excavator loading scrap metal into a haul truck" fill
+              sizes="(max-width: 47.99rem) 100vw, 58vw" />
+          </div>
+          <div className="container feature__inner"><div className="feature__copy reveal">
+            <h2 id="demolition-title">{demolitionService.title}</h2>
+            <p>Tell us what needs to come down or be hauled away, the estimated amount of debris and how trucks can access the site. We’ll review the job and confirm what we can handle.</p>
+            <Button href={quoteHref(demolitionService.id)}>Request a demolition quote <span aria-hidden="true">↗</span></Button>
+          </div></div>
         </section>
         <QuotePanel />
     </>

@@ -18,9 +18,18 @@ export const services = {
   "dirt-haul-away": "Dirt haul-away",
   materials: "Material supply",
   trucking: "Trucking & hauling",
+  "demolition-scrap-haul-off": "Demolition and Scrap Haul-off",
 } as const;
 
 type ServiceEntry = { id: keyof typeof services; label: string; title: string; summary: string; image: string };
+
+export const demolitionService = {
+  id: "demolition-scrap-haul-off",
+  label: "Removal",
+  title: services["demolition-scrap-haul-off"],
+  summary: "Demolition and hauling for scrap metal and jobsite debris.",
+  image: "/images/demolition-scrap-haul-off.webp",
+} as const satisfies ServiceEntry;
 
 /** Entry points for each Services section, used by the index rows and footer. */
 export const serviceIndex: ServiceEntry[] = [
@@ -28,6 +37,7 @@ export const serviceIndex: ServiceEntry[] = [
   { id: "dirt-haul-away", label: "Export", title: "Dirt haul-away", summary: "Move surplus dirt to a receiving site or a job that needs fill.", image: "/images/earthworks.webp" },
   { id: "materials", label: "Supply", title: "Materials for sale", summary: "Fill dirt, base rock, rock & gravel, rip rap, sand, asphalt and landscaping.", image: "/images/aggregate-yard.webp" },
   { id: "trucking", label: "Haul only", title: "Trucking & hauling", summary: "Bulk loads for material you’ve already sourced.", image: "/images/haul-road.webp" },
+  demolitionService,
 ];
 
 type Material = {
@@ -56,7 +66,6 @@ export const materials: Material[] = [
   },
   {
     id: "rip-rap", name: "Rip Rap", uses: ["Erosion control", "Slope protection", "Drainage channels"],
-    image: "/images/aggregate-yard.webp",
     detail: "Tell us the rip rap class your plans call for and roughly how much you need.",
     options: ["R3 2″–6″", "R4 3″–9″", "R5 4″–12″", "R6 6″–18″", "R7 12″–24″", "R8 18″–36″"],
   },

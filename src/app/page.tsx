@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
-import Image from "next/image";
+import { HomeHeroVideo } from "@/components/HomeHeroVideo";
+import { ScrapCard } from "@/components/ScrapCard";
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { CutFillDiagram } from "@/components/CutFillDiagram";
@@ -25,7 +26,7 @@ export default function Home() {
   return (
     <>
       <section className="home-hero" aria-labelledby="home-title">
-        <Image className="home-hero__image" src="/images/loader-truck.webp" alt="Excavator loading a haul truck on a dirt jobsite" fill preload sizes="100vw" />
+        <HomeHeroVideo />
         <div className="home-hero__shade" />
         <div className="container home-hero__inner">
           <p className="kicker rise">Bakersfield &amp; Kern County, California</p>
@@ -54,6 +55,7 @@ export default function Home() {
         </SectionHeading>
         <ul className="specimen-reel">
           {materials.map((material, index) => <li key={material.id} className="reveal"><MaterialCard material={material} index={index} preview /></li>)}
+          <li className="reveal"><ScrapCard index={materials.length} preview /></li>
         </ul>
       </div></section>
 

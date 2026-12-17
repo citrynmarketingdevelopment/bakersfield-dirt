@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { Button } from "@/components/Button";
 import { MaterialCard } from "@/components/MaterialCard";
+import { ScrapCard } from "@/components/ScrapCard";
 import { PageHero } from "@/components/PageHero";
 import { QuotePanel } from "@/components/QuotePanel";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -83,7 +84,10 @@ export default function Services() {
             </ol></nav>
             <Button href={quoteHref("materials")}>Get delivered pricing <span aria-hidden="true">↗</span></Button>
           </div>
-          <div className="catalog__grid">{materials.map((material, index) => <MaterialCard key={material.id} material={material} index={index} />)}</div>
+          <div className="catalog__grid">
+            {materials.map((material, index) => <MaterialCard key={material.id} material={material} index={index} />)}
+            <ScrapCard index={materials.length} />
+          </div>
         </div></section>
 
         <section id="trucking" className="trucking" aria-labelledby="trucking-title">
